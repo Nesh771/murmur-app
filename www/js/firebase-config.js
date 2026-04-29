@@ -1,6 +1,6 @@
 export const firebaseConfig = {
   apiKey: "AIzaSyDgCTNojEnUKte1fuz20-T1oru_h3yQMkg",
-  authDomain: "murmur-36e8a.firebaseapp.com",
+  authDomain: "murmur-36e8a.web.app",
   projectId: "murmur-36e8a",
   storageBucket: "murmur-36e8a.firebasestorage.app",
   messagingSenderId: "1030708828031",

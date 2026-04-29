@@ -22,7 +22,6 @@ async function signInWithGoogle() {
   const errEl = document.getElementById('login-error');
   errEl.textContent = '';
   const plugin = window.Capacitor?.Plugins?.FirebaseAuthentication;
-  alert('點擊OK。isNative=' + isNative + ' | plugin=' + (plugin ? 'OK' : 'undefined'));
   try {
     if (isNative) {
       const timeout = new Promise((_, reject) =>
@@ -37,7 +36,6 @@ async function signInWithGoogle() {
     }
   } catch (e) {
     console.error(e);
-    alert('ERROR: ' + (e.message || e.code || JSON.stringify(e)));
     errEl.textContent = '登入失敗：' + (e.message || e.code || '未知錯誤');
   }
 }
