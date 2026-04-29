@@ -1,0 +1,22 @@
+{
+  "name": "murmur-app",
+  "version": "0.1.0",
+  "description": "Murmur — AI-powered murmur app",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync",
+    "ios": "npx cap open ios",
+    "build": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/status-bar": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor-firebase/authentication": "^6.3.0",
+    "firebase": "^10.13.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

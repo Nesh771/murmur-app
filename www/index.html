@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Murmur</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="screens">
+
+    <!-- LOGIN -->
+    <div class="screen active" id="s-login">
+      <div class="login">
+        <div class="logo">Murmur</div>
+        <div class="tagline">寫下你的喃喃自語<br>讓 AI 找到你的共鳴</div>
+        <div class="illus">
+          <div class="bubble b1">今天圖書館好安靜，突然覺得一切都很美好。</div>
+          <div class="bubble b2">期末快到了，好焦慮…</div>
+        </div>
+        <button class="btn btn-google" id="btn-google" onclick="signInWithGoogle()">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          使用 Google 帳號登入
+        </button>
+        <button class="btn btn-skip" onclick="skipLogin()">先看看就好</button>
+        <div class="login-error" id="login-error"></div>
+      </div>
+    </div>
+
+    <!-- FEED -->
+    <div class="screen" id="s-feed">
+      <div class="feed-header">
+        <div class="feed-title">Murmur</div>
+        <div class="avatar" id="header-avatar" onclick="goTo('profile')">我</div>
+      </div>
+      <div class="topic-pills" id="filter-pills">
+        <button class="pill on" onclick="filterFeed(this,'all')">全部</button>
+        <button class="pill off" onclick="filterFeed(this,'日常')">日常</button>
+        <button class="pill off" onclick="filterFeed(this,'學業')">學業</button>
+        <button class="pill off" onclick="filterFeed(this,'心情')">心情</button>
+        <button class="pill off" onclick="filterFeed(this,'人際')">人際</button>
+        <button class="pill off" onclick="filterFeed(this,'食物')">食物</button>
+      </div>
+      <div id="feed-list"></div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <!-- WRITE -->
+    <div class="screen" id="s-write">
+      <div class="write-header">
+        <div class="write-title">說說你的心情</div>
+        <button class="post-btn" id="post-btn" onclick="submitPost()" disabled>發布</button>
+      </div>
+      <div class="write-prompt">今天你想說什麼？<br><span style="font-size:14px;">任何想法、感受，或者一個瞬間…</span></div>
+      <textarea class="write-area" id="write-input" placeholder="開始輸入後，AI 會預測你的心情主題…" oninput="onWriteInput()"></textarea>
+      <div class="mood-section">
+        <div class="mood-label">快速標記心情</div>
+        <div class="mood-chips">
+          <button class="mood-chip" onclick="toggleMood(this)">😌 開心</button>
+          <button class="mood-chip" onclick="toggleMood(this)">😔 低落</button>
+          <button class="mood-chip" onclick="toggleMood(this)">😤 煩躁</button>
+          <button class="mood-chip" onclick="toggleMood(this)">📚 學業</button>
+          <button class="mood-chip" onclick="toggleMood(this)">🍜 吃東西</button>
+          <button class="mood-chip" onclick="toggleMood(this)">🎵 音樂</button>
+          <button class="mood-chip" onclick="toggleMood(this)">💭 亂想</button>
+          <button class="mood-chip" onclick="toggleMood(this)">🌞 日常</button>
+        </div>
+      </div>
+      <div class="ai-section" id="ai-section" style="display:none;">
+        <div class="ai-label">✦ AI 主題預測</div>
+        <div class="ai-result" id="ai-result"></div>
+        <div class="ai-tags" id="ai-tags"></div>
+      </div>
+    </div>
+
+    <!-- TOPICS -->
+    <div class="screen" id="s-topics">
+      <div class="topics-header">
+        <div class="topics-title">話題分析</div>
+        <div class="topics-sub">今天有 347 則心聲・每小時更新</div>
+      </div>
+      <div class="tab-row">
+        <button class="tab on" onclick="switchTab(this,'cloud')">話題雲</button>
+        <button class="tab" onclick="switchTab(this,'rank')">排行榜</button>
+        <button class="tab" onclick="switchTab(this,'trend')">今日趨勢</button>
+      </div>
+      <div id="tab-cloud">
+        <div class="cloud-wrap" id="cloud-tags"></div>
+        <div style="padding:0 20px 8px;">
+          <div style="font-size:11px;color:var(--muted);">LDA 模型・今日 347 則文章・每小時更新</div>
+        </div>
+      </div>
+      <div id="tab-rank" style="display:none;">
+        <div style="padding:16px 20px 8px;font-size:13px;color:var(--muted);">今日最熱話題</div>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+      <div id="tab-trend" style="display:none;">
+        <div style="padding:16px 20px 8px;font-size:13px;color:var(--muted);">這週新興話題 ↑</div>
+        <div class="trend-card">
+          <div class="trend-title">▲ 上升中</div>
+          <div class="trend-tags" id="trend-up"></div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-title">▽ 本週平穩</div>
+          <div class="trend-tags" id="trend-stable"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="s-profile">
+      <div class="profile-header">
+        <div class="profile-av" id="profile-avatar">我</div>
+        <div class="profile-name" id="profile-name">小東</div>
+        <div class="profile-bio" id="profile-bio">分享日常的點滴 🌿</div>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-n" id="stat-posts">0</div><div class="stat-l">喃喃</div></div>
+          <div class="stat"><div class="stat-n">48</div><div class="stat-l">共鳴</div></div>
+          <div class="stat"><div class="stat-n">12</div><div class="stat-l">話題</div></div>
+        </div>
+      </div>
+      <div class="section-title">我的喃喃</div>
+      <div id="my-posts"></div>
+      <button class="signout-btn" onclick="signOut()">登出</button>
+      <div style="height:16px;"></div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- Bottom Nav -->
+  <div class="nav" id="bottom-nav" style="display:none;">
+    <button class="nav-item" id="nav-feed" onclick="goTo('feed')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      探索
+    </button>
+    <button class="nav-item" id="nav-write" onclick="goTo('write')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      寫作
+    </button>
+    <button class="nav-item" id="nav-topics" onclick="goTo('topics')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      話題
+    </button>
+    <button class="nav-item" id="nav-profile" onclick="goTo('profile')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      我的
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "appId": "com.nash.murmur",
+  "appName": "Murmur",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "murmur"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": ["google.com"]
+    },
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#FDF7F2"
+    }
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}
